@@ -22,3 +22,27 @@ p5.js (Rendering and interaction)
 JavaScript  
 USGS Earthquake API  
 GeoJSON data format  
+
+## Data Source
+All earthquake data is provided by the U.S. Geological Survey (USGS):
+https://earthquake.usgs.gov/
+
+## API Endpoints Used  
+### Past Hour:  
+https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_hour.geojson  
+### Past Day:  
+https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson  
+### Past Week:  
+https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_week.geojson  
+### Past Month:  
+https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_month.geojson  
+
+Significant Earthquakes:
+
+https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_week.geojson
+
+## Future Improvements  
+Heatmap visualization of earthquake density  
+Historical playback of earthquake activity  
+Improved mobile support  
+Additional filtering options (magnitude, depth)  
