@@ -17,7 +17,7 @@ let options = {
   lat: 39,
   lng: -90,
   zoom: 4,
-  style: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+  style: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
 
 };
 
@@ -144,7 +144,8 @@ function drawPoints() {
   quakeCount = dataPoints.features.length;
 
   // draws a red translucent point if it exists
-  fill(255, 0, 0, 120);
+  // earthquake points
+  fill(244, 90, 8, 185);
   noStroke();
 
   // Loop and get coordinates and magnitude of each earthquake
@@ -169,8 +170,9 @@ function drawPoints() {
     //Draws plate boundaries if toggled
    if (showPlates && plateData) {
      push();
-     stroke(0, 255, 255);
-     strokeWeight(2);
+      // plate boundaries
+     stroke(38, 112, 255);
+     strokeWeight(2.5);
      noFill();
 
      for (let feature of plateData.features) { //iterates each line in the JSON
@@ -191,46 +193,65 @@ function drawPoints() {
     drawTooltip(currentTip);
   }
   //code for side info rectangle 
-  push();
-  fill(0);    
-  stroke(0, 255, 255);
-  rect(width - 200, 0, 200, height); 
-  pop();
+push();
+fill(20, 35, 63);
+stroke(49, 93, 157);
+strokeWeight(1);
+rect(width - 200, 0, 200, height);
+pop();
   
   push();
-  fill(0, 255, 255); 
+  fill(220, 232, 255);
   textSize(25);
   textAlign(CENTER, TOP);
-  text("Earthquake Info", width - 100, 10);  // x, y relative to rectangle
+  text("Earthquake Info", width - 100, 10);
+
   textSize(18);
-  fill(255, 0, 0);
-  text( getViewText(), width - 200, 70, 200);
+  fill(255, 150, 53);
+  text(getViewText(), width - 200, 70, 200);
+
+  fill(220, 232, 255);
   text(`Earthquake Count: ${quakeCount}`, width - 200, 240, 200);
-  textSize(14)
-  fill(0, 255, 255); 
-  text("Use buttons to toggle earthquakes for the past hour, day, week, or month, as well as toggle seeing only significant earthquakes or viewing the tectonic plate fault lines", width-190, 400, 180)
-  text("Data sourced from USGS", width-100, 560)
-  pop();
-  
-  
-  //legend
-  push();
-  fill(0, 255, 255);
+
   textSize(14);
-  text("Magnitude Key", width - 145, 300);
-  noStroke();
-  fill(255, 0, 0, 120); 
-  ellipse(width - 147, 350, 13); 
-  fill(255, 0, 0, 120); 
-  ellipse(width - 102, 350, 18);
-  fill(255, 0, 0, 120); 
-  ellipse(width - 55, 350, 25);
-  fill(0, 255, 255);
-  textSize(12);
-  text("2", width - 150, 330);
-  text("4", width - 105, 330);
-  text("6+", width - 60, 330);
+  text(
+    "Use buttons to toggle earthquakes for the past hour, day, week, or month, as well as toggle seeing only significant earthquakes or viewing the tectonic plate fault lines",
+    width - 190,
+    400,
+    180
+  );
+
+  fill(147, 197, 253);
+  text("Data sourced from USGS", width - 100, 560);
   pop();
+
+  // magnitude legend
+// legend
+push();
+textAlign(CENTER, TOP);
+
+const keyX1 = width - 147;
+const keyX2 = width - 102;
+const keyX3 = width - 55;
+
+fill(220, 232, 255);
+textSize(14);
+
+// Center heading in the sidebar
+text("Magnitude Key", width - 100, 300);
+
+textSize(12);
+text("2", keyX1, 330);
+text("4", keyX2, 330);
+text("6+", keyX3, 330);
+
+noStroke();
+fill(244, 90, 8, 185);
+ellipse(keyX1, 360, 13);
+ellipse(keyX2, 360, 18);
+ellipse(keyX3, 360, 25);
+
+pop();
 }
 
 //Hover helper function to see if a quake is being hovered over
