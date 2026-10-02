@@ -2,6 +2,8 @@
 
 An interactive, real-time earthquake visualization tool that displays seismic activity from around the world. This application uses live data from the USGS Earthquake API and renders it on a dynamic map built with p5.js.  
 
+View Site Here: https://samjackowski.github.io/global-earthquake-viewer/  
+
 ## Features  
 ###  Live Earthquake Data   
 Fetches up-to-date earthquake information directly from the USGS API.  
